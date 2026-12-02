@@ -54,6 +54,11 @@ const courses = [
     { id: 6, title: "مبانی کامپیوتر", category: "fundamentals", hours: 6, rating: 3.7, level: "beginner", badge: "PC" }
 ];
 
+// قرمز شدن قلب موقع لایک کردن
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+
+
 //تبدیل کد داده ی دوره ها به تابع
 function renderCourses(items) {
     const list = document.querySelector("[data-courses-list]");
@@ -69,7 +74,7 @@ function renderCourses(items) {
             list.innerHTML += `<article class="course">
     <div class="cover ${item.category}">
         <span class="level">${item.level === "beginner" ? "مقدماتی" : "پیشرفته"}</span>
-        <button class="fav" type="button" data-id="${item.id}" aria-label="افزودن به علاقه‌مندی‌ها"><svg class="ico"><use href="#i-heart"/></svg></button>
+        <button class="fav ${favorites.includes(item.id) ? "is-fav" : ""}" type="button" data-id="${item.id}" aria-label="افزودن به علاقه‌مندی‌ها"><svg class="ico"><use href="#i-heart"/></svg></button>
         <strong>${item.badge}</strong>
         <span class="play-btn" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
     </div>
@@ -87,6 +92,23 @@ function renderCourses(items) {
 };
 
 renderCourses(courses);
+
+const coursesBox = document.querySelector("[data-courses-list]");
+if (coursesBox) {
+    coursesBox.addEventListener("click", function (event) {
+        const favButton = event.target.closest(".fav");
+        if (favButton) {
+            const courseId = Number(favButton.dataset.id);
+            if (favorites.includes(courseId)) {
+                favorites = favorites.filter(favorite => favorite !== courseId);
+            } else{
+                favorites.push(courseId);
+            }
+            localStorage.setItem("favorites" , JSON.stringify(favorites));
+            favButton.classList.toggle("is-fav");
+        }
+    })
+};
 
 
 // جست و جوی دوره ها

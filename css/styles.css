@@ -1048,13 +1048,13 @@ html {
     transform: scale(1.12)
 }
 
-.fav.is-fav {
-    background: white;
-    color: #ff5c7a
+/* قلب انتخاب‌شده: پس‌زمینه همان می‌ماند، فقط داخل قلب پر می‌شود */
+.fav.is-fav .ico {
+    fill: #fff
 }
 
-.fav.is-fav .ico {
-    fill: currentColor
+.dark .fav.is-fav .ico {
+    fill: #fff
 }
 
 .play-btn {
