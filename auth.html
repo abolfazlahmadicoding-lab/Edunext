@@ -8,7 +8,7 @@
     <title>به جمع یادگیرنده‌ها خوش آمدی. | EduNext</title>
     <link rel="stylesheet" href="css/styles.css">
     <script>
-        if(localStorage.getItem("theme") === "dark"){
+        if (localStorage.getItem("theme") === "dark") {
             document.documentElement.classList.add("dark");
         }
     </script>
@@ -16,23 +16,114 @@
 </head>
 
 <body>
-    <header class="header"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6938ed"/><path d="M16 8 6 13l10 5 10-5-10-5Z" fill="#fff"/><path d="M10 16.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3-6-3Z" fill="#fff" opacity=".85"/></svg><strong class="logo-text">Edu<span>Next</span></strong></a>
-        <nav data-nav><a href="index.html">صفحه اصلی</a><a href="courses.html">دوره‌ها</a><a href="about.html">درباره ما</a>
+    <header class="header"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="32"
+                height="32" aria-hidden="true">
+                <rect width="32" height="32" rx="9" fill="#6938ed" />
+                <path d="M16 8 6 13l10 5 10-5-10-5Z" fill="#fff" />
+                <path d="M10 16.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3-6-3Z" fill="#fff" opacity=".85" />
+            </svg><strong class="logo-text">Edu<span>Next</span></strong></a>
+        <nav data-nav><a href="index.html">صفحه اصلی</a><a href="courses.html">دوره‌ها</a><a href="about.html">درباره
+                ما</a>
         </nav>
-        <div class="tools"><button class="icon" data-theme-toggle aria-label="تغییر حالت شب و روز"><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a
-                class="btn small" href="auth.html">ورود / ثبت‌نام</a>
+        <div class="tools"><button class="icon" data-theme-toggle aria-label="تغییر حالت شب و روز"><svg
+                    class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                        d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg></button><a class="btn small" href="auth.html">ورود / ثبت‌نام</a>
             <button class="icon menu-toggle" data-menu-toggle aria-label="باز و بسته کردن منو"
                 aria-expanded="false">☰</button>
         </div>
     </header>
-    <main class="inner-page wrap"><label>● ورود و ثبت‌نام</label>
-        <h1>به جمع یادگیرنده‌ها خوش آمدی.</h1>
-        <p>فرم ورود و ثبت‌نام را در مرحله آموزش فرم‌ها با JavaScript کامل می‌کنیم.</p><a class="btn"
-            href="index.html">بازگشت به خانه <svg class="ico ico-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+
+
+    <main class="auth-page wrap">
+        <div class="auth-card">
+            <div class="auth-heading">
+                <label>● عضویت در EduNext</label>
+                <h1>به جمع یادگیرنده‌ها خوش آمدی!</h1>
+                <p>اطلاعات خودت رو وارد کن و حساب کاربری بساز.</p>
+            </div>
+
+            <form data-register-form novalidate>
+                <div class="form-group">
+                    <label>نام و نام خانوادگی</label>
+                    <input type="text" name="fullName" data-field="fullName" placeholder="نام خود را وارد کنید">
+                    <small data-error="fullName"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>ایمیل</label>
+                    <input type="email" name="email" data-field="email" placeholder="example@gmail.com">
+                    <small data-error="email"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <div class="password-wrapper">
+                        <input type="password" name="password" data-field="password"
+                            placeholder="رمز عبور خود را وارد کنید">
+                        <button type="button" data-toggle-password aria-label="نمایش رمز عبور">
+                            <svg class="ico password-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                <circle class="eye-open" cx="12" cy="12" r="3" />
+
+                                <path class="eye-closed"
+                                    d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.3A11.5 11.5 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <small data-error="password"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>تکرار رمز عبور</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" name="confirmPassword" data-field="confirmPassword"
+                            placeholder="رمز عبور را دوباره وارد کنید">
+
+                        <button type="button" data-toggle-password aria-label="نمایش رمز عبور">
+
+                            <svg class="ico password-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                <circle class="eye-open" cx="12" cy="12" r="3" />
+
+                                <path class="eye-closed"
+                                    d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.3A11.5 11.5 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <small data-error="confirmPassword"></small>
+                </div>
+
+                <button type="submit" class="btn register-btn">
+                    ثبت‌نام
+                </button>
+
+                <p data-form-message class="form-message"></p>
+            </form>
+        </div>
     </main>
+
+
     <footer>
         <div class="footer wrap">
-            <div><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6938ed"/><path d="M16 8 6 13l10 5 10-5-10-5Z" fill="#fff"/><path d="M10 16.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3-6-3Z" fill="#fff" opacity=".85"/></svg><strong class="logo-text">Edu<span>Next</span></strong></a></div>
+            <div><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32"
+                        aria-hidden="true">
+                        <rect width="32" height="32" rx="9" fill="#6938ed" />
+                        <path d="M16 8 6 13l10 5 10-5-10-5Z" fill="#fff" />
+                        <path d="M10 16.5v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4l-6 3-6-3Z" fill="#fff" opacity=".85" />
+                    </svg><strong class="logo-text">Edu<span>Next</span></strong></a></div>
             <div><b>لینک‌های سریع</b><a href="index.html">خانه</a><a href="courses.html">دوره‌ها</a></div>
             <div><b>خدمات</b><a href="about.html">پشتیبانی</a></div><small>© ۲۰۲۶ EduNext</small>
         </div>
