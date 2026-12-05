@@ -37,10 +37,8 @@
                 aria-expanded="false">☰</button>
         </div>
     </header>
-
-
     <main class="auth-page wrap">
-        <div class="auth-card">
+        <div class="auth-card" data-register-card>
             <div class="auth-heading">
                 <label>● عضویت در EduNext</label>
                 <h1>به جمع یادگیرنده‌ها خوش آمدی!</h1>
@@ -111,11 +109,66 @@
                 </button>
 
                 <p data-form-message class="form-message"></p>
+                <div class="auth-switch">
+                    <span>قبلاً حساب کاربری ساخته‌ای؟</span>
+                    <button type="button" data-show-login>وارد شو</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-card" data-login-card hidden>
+            <div class="auth-heading">
+                <label>● ورود به EduNext</label>
+                <h1>خوش برگشتی!</h1>
+                <p>برای ورود به حساب کاربری، اطلاعاتت را وارد کن.</p>
+            </div>
+
+            <form data-login-form novalidate>
+
+                <div class="form-group">
+                    <label for="login-email">ایمیل</label>
+                    <input type="email" id="login-email" name="email" data-field="email"
+                        placeholder="example@gmail.com">
+                    <small data-error="email"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">رمز عبور</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" name="password" data-field="password"
+                            placeholder="رمز عبور خود را وارد کنید">
+
+                        <button type="button" data-toggle-password aria-label="نمایش رمز عبور">
+                            <svg class="ico password-eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+
+                                <path class="eye-open" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                                <circle class="eye-open" cx="12" cy="12" r="3" />
+
+                                <path class="eye-closed"
+                                    d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.3A11.5 11.5 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <small data-error="password"></small>
+                </div>
+
+                <button type="submit" class="btn login-btn">
+                    ورود به حساب
+                </button>
+
+                <p data-login-message class="form-message"></p>
+
+                <div class="auth-switch">
+                    <span>هنوز حساب کاربری نداری؟</span>
+                    <button type="button" data-show-register>
+                        ثبت‌نام کن
+                    </button>
+                </div>
             </form>
         </div>
     </main>
-
-
     <footer>
         <div class="footer wrap">
             <div><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32"

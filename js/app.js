@@ -167,49 +167,91 @@ if (newsletterForm) {
     })
 };
 
-//فرم ثبت نام
-const registerForm = document.querySelector("[data-register-form]");
-if (registerForm) {
-    const fieldNameForm = document.querySelector('[data-field="fullName"]');
-    const fieldEmailForm = document.querySelector('[data-field="email"]');
-    const fieldPasswordForm = document.querySelector('[data-field="password"]');
-    const fieldConfirmPasswordForm = document.querySelector('[data-field="confirmPassword"]');
-    const messageForm = document.querySelector("[data-form-message]");
-    const buttonsEyePassword = document.querySelectorAll("[data-toggle-password]");
-    buttonsEyePassword.forEach(function (button) {
 
+//تابع فرم ثبت نام و ورود
+function validateForm(form, isRegister) {
+    let isValid = true;
+    const fieldEmailForm = form.querySelector('[data-field="email"]');
+    const fieldPasswordForm = form.querySelector('[data-field="password"]');
+    const email = fieldEmailForm.value.trim();
+    const password = fieldPasswordForm.value;
+    const emailError = form.querySelector('[data-error="email"]');
+    const passwordError = form.querySelector('[data-error="password"]');
+    if (email === "") {
+        emailError.textContent = "خطا: «لطفاً ایمیل خود را وارد کنید.»";
+        isValid = false;
+    } else if (!fieldEmailForm.checkValidity()) {
+        emailError.textContent = "خطا : «لطفاً یک آدرس ایمیل معتبر وارد کنید.»";
+        isValid = false;
+    } else {
+        emailError.textContent = "";
+    }
+    ////////////////////////////////////////////  
+    if (password === "") {
+        passwordError.textContent = "خطا : «لطفاً رمز عبور خود را وارد کنید.»";
+        isValid = false;
+    } else if (isRegister && password.length < 8) {
+        passwordError.textContent = "خطا : «رمز عبور باید حداقل ۸ کاراکتر باشد.»";
+        isValid = false;
+    } else {
+        passwordError.textContent = "";
+    }
+    return { isValid: isValid, password: password, email: email }
+}
+
+//تابع بعد از پیام موفقیت
+function resetPasswordVisibility(form) {
+    const buttons = form.querySelectorAll("[data-toggle-password]");
+
+    buttons.forEach(button => {
         const wrapper = button.closest(".password-wrapper");
         const passwordInput = wrapper.querySelector("input");
         const eyeIcon = button.querySelector(".password-eye");
 
-        button.addEventListener("click", function () {
+        passwordInput.type = "password";
+        eyeIcon.classList.remove("show-password");
+        button.setAttribute("aria-label", "نمایش رمز عبور");
+    });
+}
 
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-                eyeIcon.classList.add("show-password");
-                button.setAttribute("aria-label", "مخفی کردن رمز عبور");
-            } else {
-                passwordInput.type = "password";
-                eyeIcon.classList.remove("show-password");
-                button.setAttribute("aria-label", "نمایش رمز عبور");
-            }
+//فرم ثبت نام
+const registerForm = document.querySelector("[data-register-form]");
+const buttonsEyePassword = document.querySelectorAll("[data-toggle-password]");
+buttonsEyePassword.forEach(function (button) {
 
-        });
+    const wrapper = button.closest(".password-wrapper");
+    const passwordInput = wrapper.querySelector("input");
+    const eyeIcon = button.querySelector(".password-eye");
+
+    button.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.add("show-password");
+            button.setAttribute("aria-label", "مخفی کردن رمز عبور");
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.remove("show-password");
+            button.setAttribute("aria-label", "نمایش رمز عبور");
+        }
 
     });
 
+});
+if (registerForm) {
+    const fieldNameForm = registerForm.querySelector('[data-field="fullName"]');
+    const fieldConfirmPasswordForm = registerForm.querySelector('[data-field="confirmPassword"]');
+    const messageRegisterForm = registerForm.querySelector("[data-form-message]");
     registerForm.addEventListener("submit", function (event) {
         event.preventDefault();
         const fullName = fieldNameForm.value.trim();
-        const email = fieldEmailForm.value.trim();
-        const password = fieldPasswordForm.value;
         const confirmPassword = fieldConfirmPasswordForm.value;
         //////////////////////////////////////
-        messageForm.textContent = "";
+        messageRegisterForm.textContent = "";
         //////////////////////////////////////
-        let isValid = true;
+        let { isValid, password } = validateForm(registerForm, true);
         //////////////////////////////////////
-        const nameError = document.querySelector('[data-error="fullName"]');
+        const nameError = registerForm.querySelector('[data-error="fullName"]');
         if (fullName === "") {
             nameError.textContent = "خطا: «لطفاً نام و نام خانوادگی خود را وارد کنید.»";
             isValid = false;
@@ -217,34 +259,9 @@ if (registerForm) {
             nameError.textContent = "";
         }
         //////////////////////////////////////
-        const emailError = document.querySelector('[data-error="email"]');
-        if (email === "") {
-            emailError.textContent = "خطا: «لطفاً ایمیل خود را وارد کنید.»";
-            isValid = false;
-        } else if (!fieldEmailForm.checkValidity()) {
-            emailError.textContent = "خطا : «لطفاً یک آدرس ایمیل معتبر وارد کنید.»";
-            isValid = false;
-        } else {
-            emailError.textContent = "";
-        }
-        //////////////////////////////////////
-        const passwordError = document.querySelector('[data-error="password"]');
-        if (password === "") {
-            passwordError.textContent = "خطا : «لطفاً رمز عبور خود را وارد کنید.»";
-            isValid = false;
-        } else if (password.length < 8) {
-            passwordError.textContent = "خطا : «رمز عبور باید حداقل ۸ کاراکتر باشد.»";
-            isValid = false;
-        } else {
-            passwordError.textContent = "";
-        }
-        //////////////////////////////////////
-        const confirmPasswordError = document.querySelector('[data-error="confirmPassword"]')
+        const confirmPasswordError = registerForm.querySelector('[data-error="confirmPassword"]')
         if (confirmPassword === "") {
             confirmPasswordError.textContent = "خطا : «لطفاً تکرار رمز عبور را وارد کنید.»";
-            isValid = false;
-        } else if (confirmPassword.length < 8) {
-            confirmPasswordError.textContent = "خطا : «رمز عبور باید حداقل ۸ کاراکتر باشد.»";
             isValid = false;
         } else if (confirmPassword !== password) {
             confirmPasswordError.textContent = "خطا : «رمز عبور و تکرار یکسان نیستند»";
@@ -254,16 +271,39 @@ if (registerForm) {
         }
         //////////////////////////////////////
         if (isValid) {
-            messageForm.textContent = "ثبت نام با موفقیت انجام شد";
+            messageRegisterForm.textContent = "ثبت نام با موفقیت انجام شد";
+            resetPasswordVisibility(registerForm);
             registerForm.reset();
-            buttonsEyePassword.forEach(button => {
-                const wrapper = button.closest(".password-wrapper");
-                const passwordInput = wrapper.querySelector("input");
-                const eyeIcon = button.querySelector(".password-eye");
-                passwordInput.type = "password";
-                eyeIcon.classList.remove("show-password");
-                button.setAttribute("aria-label", "نمایش رمز عبور");
-            });
+        };
+    });
+};
+
+// فرم ورود
+const buttonShowLogin = document.querySelector("[data-show-login]");
+const buttonShowRegister = document.querySelector("[data-show-register]");
+const loginCard = document.querySelector("[data-login-card]");
+const registerCard = document.querySelector("[data-register-card]");
+if (buttonShowLogin && buttonShowRegister && loginCard && registerCard) {
+    buttonShowLogin.addEventListener("click", function () {
+        loginCard.hidden = false;
+        registerCard.hidden = true;
+    });
+    buttonShowRegister.addEventListener("click", function () {
+        loginCard.hidden = true;
+        registerCard.hidden = false;
+    });
+};
+
+const loginForm = document.querySelector("[data-login-form]");
+if (loginForm) {
+    const messageLoginForm = loginForm.querySelector("[data-login-message]");
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        messageLoginForm.textContent = "";
+        const { isValid } = validateForm(loginForm, false);
+        if (isValid) {
+            messageLoginForm.textContent = " ورود با موفقیت انجام شد";
+            resetPasswordVisibility(loginForm);
         };
     });
 };
